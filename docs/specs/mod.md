@@ -36,6 +36,13 @@ the fill types they store.
   wall heights match the description's.
 - **MOD-160** The README says the silos are all 18 m wide and are in the shop under Buildings > Silo Extensions
   (STORE-070).
+- **MOD-170** The README's tagline gives the largest capacity, "up to 10,000,000 L", the PRX9000's storage
+  capacity (SILO-030).
+
+## ModHub page
+- **MOD-180** The ModHub upload page `modhub/README.md` gives the English and German title of modDesc.xml and the
+  English and German description of modDesc.xml without its changelog, word for word, and names the author of
+  modDesc.xml.
 
 ## The zip
 - **MOD-200** The build's zip is named `FS25_PRX9000.zip`: build.yml sets no `zip-name`, so the build uses the

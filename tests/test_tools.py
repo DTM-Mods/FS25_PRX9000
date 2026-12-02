@@ -159,6 +159,17 @@ def test_png_to_dds():
     opaque_rgba = Image.new("RGBA", (8, 8), (128, 128, 255, 255))
     data = png_to_dds.convert(NamedPng(opaque_rgba, "pad_normal"))
     check(data[84:88] == b"DXT5", "TOOLS-011 an RGBA normal map without --normal-rgb stays BC3")
+    keyed = Image.new("RGB", (8, 8), (128, 128, 255))
+    keyed.paste((10, 20, 30), (0, 0, 4, 8))
+    keyed_png = io.BytesIO()
+    keyed.save(keyed_png, "PNG", transparency=(10, 20, 30))
+    keyed_png.seek(0)
+    keyed_png.stem = "pad_normal"
+    data = png_to_dds.convert(keyed_png)
+    alpha = [im.getchannel("A").getextrema() for im in strip_normal_alpha.mip_images(data)]
+    check(data[84:88] == b"DXT5" and alpha[0] == (0, 255),
+          "TOOLS-011 an RGB normal map with a transparent color stays BC3 and keeps it as alpha (%r, %s)"
+          % (data[84:88], alpha[:1]))
 
     for img, stem in ((rgb, "wall_diffuse"), (rgba, "wall_diffuse"), (rgb, "roof_specular"), (rgb, "normalmap")):
         data = png_to_dds.convert(NamedPng(img, stem))
@@ -167,6 +178,9 @@ def test_png_to_dds():
 
     data = png_to_dds.convert(NamedPng(opaque_rgba, "wall_diffuse"), normal_rgb=True)
     check(data[84:88] == b"DXT1" and u32(data, 80) == 4, "TOOLS-013 --normal-rgb turns an opaque alpha into BC1")
+    data = png_to_dds.convert(NamedPng(rgb, "wall_diffuse"), normal_rgb=True)
+    check(data[84:88] == b"DXT1" and u32(data, 80) == 4,
+          "TOOLS-013 --normal-rgb turns any PNG without alpha into BC1, whatever its name")
     err = raises(png_to_dds.convert, NamedPng(rgba, "wall_diffuse"), normal_rgb=True)
     check(bool(err), "TOOLS-013 --normal-rgb refuses a normal map whose alpha isn't all opaque (%r)" % err)
     with open(os.path.join(TOOLS, "png_to_dds.py"), encoding="utf-8") as fh:

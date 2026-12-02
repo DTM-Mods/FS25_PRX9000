@@ -26,11 +26,14 @@ category `PRXSILO` that the silos' storages take (SILO-020).
   the ones after it still load.
 - **FILL-020** The file defines these 31 fill types, in this order, with the English title (written into the file,
   so every language shows it in English), price per liter, mass per liter, maximum surface angle, bale type and
-  pallet in the table below.
+  pallet in the first table below.
 - **FILL-021** All 31 are bulk types counted in liters (`$l10n_unit_literShort`), aren't shown on the price table,
   and have no seasonal price factors.
 - **FILL-022** Every image, texture and pallet they use is the game's own (a `$data` or `$dataS` path): fillable
   pallets, stone pallets (shells, gravel) and the lime big bag pallet (sand). The mod ships none of them.
+- **FILL-023** Each fill type looks like one of the game's fill types: it has that type's HUD icon
+  (`$dataS/menu/hud/fillTypes/<icon>.png`) and its five fill plane textures (`$data/fillPlanes/<plane>_diffuse`,
+  `_normal`, `_height`, `_displacement` and `distance/<plane>Distance_diffuse`), as in the second table below.
 
 | Name | Title | Price per liter | Mass per liter | Max surface angle | Bale | Pallet |
 |------|-------|-----------------|----------------|-------------------|------|--------|
@@ -65,6 +68,22 @@ category `PRXSILO` that the silos' storages take (SILO-020).
 | `TRITICALE` | Triticale | 0.320 | 0.78 | 15 | no | fillablePallet |
 | `SUMMERWHEAT` | Summer Wheat | 0.340 | 0.78 | 15 | no | fillablePallet |
 | `SUMMERBARLEY` | Summer Barley | 0.310 | 0.68 | 15 | no | fillablePallet |
+
+The look of each fill type (FILL-023):
+
+| Looks like | HUD icon | Fill plane | Fill types |
+|------------|----------|------------|------------|
+| soybeans | `hud_fill_soyBean` | `soybean` | LENTILS, BEANS, PEAS |
+| hay | `hud_fill_dryGrass_windrow` | `hay` | TOBACCO, LAVENDER, DRYCLOVER_WINDROW, DRYCLOVER, DRYALFALFA_WINDROW, DRYALFALFA |
+| grass | `hud_fill_grass_windrow` | `grass` | FIELDGRASS, CLOVER_WINDROW, ALFALFA_WINDROW, ALFALFA |
+| sorghum | `hud_fill_sorghum` | `sorghum` | BUCKWHEAT |
+| canola | `hud_fill_canola` | `canola` | MUSTARD, POPPY, HEMP, LINSEED |
+| straw | `hud_fill_straw` | `straw` | FLAX_WINDROW, SOYBEANSTRAW, HEMP_WINDROW |
+| stones | `hud_fill_stone` | `stone` | SHELL, GRAVEL |
+| manure | `hud_fill_manure` | `manure` | COMPOST, DIRT |
+| lime | `hud_fill_lime` | `lime` | SAND |
+| wheat | `hud_fill_wheat` | `wheat` | SPELT, TRITICALE, SUMMERWHEAT |
+| barley | `hud_fill_barley` | `barley` | RYE, SUMMERBARLEY |
 
 ## The PRXSILO category
 - **FILL-100** The file defines one category, `PRXSILO`, with the 75 fill types below, in this order: the mod's 31

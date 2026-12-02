@@ -26,7 +26,9 @@ end
 -- the names in a category, in order
 local function members(m, categoryIndex)
     local out = {}
-    for _, idx in ipairs(m.categories[categoryIndex].members) do table.insert(out, m.list[idx].name) end
+    local category = m.categories[categoryIndex]
+    if category == nil then return out end  -- no category: the checks on its members fail, the run goes on
+    for _, idx in ipairs(category.members) do table.insert(out, m.list[idx].name) end
     return out
 end
 
@@ -57,7 +59,7 @@ local m = newManager(BASE)
 load(m)
 -- FILL-001 the game's own function runs first, with the same arguments, then the script adds to the same manager
 check(#GAME_CALLS == 1, "FILL-001 the game's loadMapData runs once per call")
-local call = GAME_CALLS[1]
+local call = GAME_CALLS[1] or {}
 check(call.self == m and call.xmlFile == "mapXml" and call.missionInfo == "missionInfo"
       and call.baseDirectory == "mapDir/", "FILL-001 the game's loadMapData gets the same arguments")
 check(call.numTypes == #BASE and call.numCategories == 0,
@@ -68,7 +70,7 @@ check(#g_fillTypeManager.list == 1 and #g_fillTypeManager.catCalls == 0,
 -- FILL-002 the mod's own file, from the folder the mod was loaded from, with the game's schema
 check(#XML_LOADS == 1 and XML_LOADS[1].filename == MOD_DIR .. "prx_fillTypes.xml",
       "FILL-002 it reads prx_fillTypes.xml from the mod's folder (" .. tostring(XML_LOADS[1] and XML_LOADS[1].filename) .. ")")
-check(XML_LOADS[1].schema == SCHEMA, "FILL-002 it reads the file with FillTypeManager.xmlSchema")
+check(XML_LOADS[1] ~= nil and XML_LOADS[1].schema == SCHEMA, "FILL-002 it reads the file with FillTypeManager.xmlSchema")
 -- FILL-010 all 31, in file order, loaded with the mod's folder and name, added and finalized
 check(join(m.added) == join(FILE_TYPES), "FILL-010 all 31 fill types are added in the file's order: " .. join(m.added))
 local ok = #DESCS == 31

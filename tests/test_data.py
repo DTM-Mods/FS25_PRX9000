@@ -197,6 +197,29 @@ def test_readme():
               "MOD-150 the README walls of %s match the description" % s)
     check("All 18 m wide" in readme, "MOD-160 the README says all 18 m wide")
     check("Shop: Buildings > Silo Extensions" in readme, "MOD-160 the README names Buildings > Silo Extensions")
+    biggest = max(int(XML[s].find("siloExtension/storage").get("capacity")) for s in SILOS)
+    check(biggest == CAPACITY["prx9000"] and "Silo extensions up to {:,} L".format(biggest) in readme,
+          "MOD-170 the README tagline gives the largest capacity, {:,} L".format(biggest))
+
+
+def modhub_block(text, heading):
+    """The text of the ```text block under '## <heading>' of modhub/README.md, or None."""
+    m = re.search(r"^## %s\n```text\n(.*?)\n```" % re.escape(heading), text, re.M | re.S)
+    return m.group(1) if m else None
+
+
+def test_modhub_page():
+    page = read("modhub/README.md").replace("\r\n", "\n")
+    for lang, getter in (("English", en), ("German", de)):
+        desc = getter(MD.find("description")).strip()
+        without_changelog = desc.split("\n\nChangelog ")[0]
+        check(without_changelog != desc, "setup: the %s description has a changelog" % lang)
+        check(modhub_block(page, "Description " + lang) == without_changelog,
+              "MOD-180 the ModHub page's %s description is modDesc's without the changelog" % lang)
+        title = getter(MD.find("title"))
+        check(modhub_block(page, "Title " + lang) == title and "| Title %s | %s |" % (lang, title) in page,
+              "MOD-180 the ModHub page gives modDesc's %s title" % lang)
+    check("| Author | %s |" % MD.findtext("author") in page, "MOD-180 the ModHub page names modDesc's author")
 
 
 def test_zip():
@@ -432,6 +455,9 @@ def test_collisions_and_materials():
                   "SILO-260 %s is power-of-two DXT1 with its full mip chain (%s)" % (t, (w, h, mips, fourcc)))
     w, h, mips, fourcc, _ = dds("textures/prx9000_concrete_normal.dds")
     check(fourcc == b"DXT1", "SILO-250 the concrete normal map is BC1 (DXT1)")
+    with open(path("textures", "prx9000_concrete_normal.dds"), "rb") as fh:
+        pf_flags = int.from_bytes(fh.read(84)[80:84], "little")
+    check(pf_flags == 0x4, "SILO-250 the concrete normal map has no alpha flags in its pixel format (0x%x)" % pf_flags)
 
 
 # ------------------------------------------------------------------------------------------------------ FILL
@@ -442,6 +468,17 @@ def spec_table():
         if m:
             rows.append(m.groups())
     return rows
+
+
+def spec_looks():
+    """{fill type: (HUD icon, fill plane)} from the second table of filltypes.md."""
+    looks = {}
+    for line in read("docs/specs/filltypes.md").splitlines():
+        m = re.match(r"^\| [a-z ]+ \| `(hud_fill_\w+)` \| `(\w+)` \| ([A-Z_, ]+) \|$", line)
+        if m:
+            for name in m.group(3).split(","):
+                looks.setdefault(name.strip(), []).append((m.group(1), m.group(2)))
+    return looks
 
 
 def spec_category():
@@ -488,6 +525,21 @@ def test_filltypes():
         pal = f.find("pallet")
         if pal is not None:
             check(pal.get("filename") in PALLETS.values(), "FILL-022 %s pallet is a game pallet" % name)
+    looks = spec_looks()
+    check(sorted(looks) == sorted(f.get("name") for f in types) and all(len(v) == 1 for v in looks.values()),
+          "FILL-023 the look table names each of the 31 fill types once (%d)" % len(looks))
+    for f in types:
+        name = f.get("name")
+        icon, plane = looks.get(name, [("?", "?")])[0]
+        tex = f.find("textures")
+        got = (f.find("image").get("hud") if f.find("image") is not None else None,
+               {k: v for k, v in (tex.attrib.items() if tex is not None else []) if v.startswith("$")})
+        want = ("$dataS/menu/hud/fillTypes/%s.png" % icon,
+                {"diffuse": "$data/fillPlanes/%s_diffuse.png" % plane, "normal": "$data/fillPlanes/%s_normal.png" % plane,
+                 "height": "$data/fillPlanes/%s_height.png" % plane,
+                 "displacement": "$data/fillPlanes/%s_displacement.png" % plane,
+                 "distance": "$data/fillPlanes/distance/%sDistance_diffuse.png" % plane})
+        check(got == want, "FILL-023 %s has the HUD icon %s and the fill plane %s (%s)" % (name, icon, plane, got))
     cats = FT.findall("fillTypeCategories/fillTypeCategory")
     check(len(cats) == 1 and cats[0].get("name") == "PRXSILO", "FILL-100 the file defines one category, PRXSILO")
     members = cats[0].text.split() if cats else []
