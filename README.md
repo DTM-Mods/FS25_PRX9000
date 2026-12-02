@@ -36,7 +36,7 @@ Farming Simulator 25 silo extensions, built from scratch by PropaineX.
 | PRX6000 | 19.2 m | 6,000,000 L | $270,000 |
 
 - All 18 m wide, holding farm silo goods
-- Corrugated galvanised steel with vertical ribs, ring seams every 3.2 m, a flat-topped roof and a caged ladder
+- Corrugated galvanized steel with vertical ribs, ring seams every 3.2 m, a flat-topped roof and a caged ladder
 - Standing on a weathered concrete foundation pad
 - Shop: Buildings > Silo Extensions
 
@@ -84,6 +84,8 @@ MIT, see [LICENSE](LICENSE). Anything here that comes from Farming Simulator 25 
 - `textures/`: corrugated steel textures for the wall and roof, concrete for the foundation pad, machinery textures
 - `reference/`: the look we're aiming for
 - `tools/`: texture conversion and a concrete normal-map regression check; excluded from the mod ZIP
+- `docs/specs/`: what the mod must do, as numbered requirements; `tests/`: the offline tests that check them
+  (`python tests/run_all.py`, needs `lupa` and `pillow`)
 - [Concrete movement diagnosis and engine comparison](docs/concrete-pad-parallax.md)
 
 ### Concrete texture tools

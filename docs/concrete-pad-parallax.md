@@ -9,7 +9,7 @@ so the texture was displaced according to the viewing angle on a physically flat
 without selecting the building shader's `customParallax` variation.
 
 The texture conversion helper had unconditionally converted RGB PNGs to RGBA before writing DXT5. The fix removes
-only the concrete normal map's opaque alpha and stores its original colour blocks as BC1/DXT1. Decoded RGB pixels
+only the concrete normal map's opaque alpha and stores its original color blocks as BC1/DXT1. Decoded RGB pixels
 are identical in all 12 mip levels. All three silos reference this one concrete normal map. Other runtime assets,
 including geometry and concrete diffuse/specular maps, are unchanged.
 

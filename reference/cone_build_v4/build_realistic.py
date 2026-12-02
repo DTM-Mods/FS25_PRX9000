@@ -1,4 +1,4 @@
-"""Original reusable PRX machinery. Blender Z up; dimensions in metres.
+"""Original reusable PRX machinery. Blender Z up; dimensions in meters.
 Build: blender -b --factory-startup -P build_realistic.py -- PART
 Actual textured geometry is used both for renders and the exported I3D.
 """
@@ -242,7 +242,7 @@ bm=bmesh.new(); bm.from_mesh(mesh); bmesh.ops.recalc_face_normals(bm,faces=list(
 obj=bpy.data.objects.new(PART+'_vis',mesh); bpy.context.collection.objects.link(obj)
 for m in mats: mesh.materials.append(m)
 for i,poly in enumerate(mesh.polygons): poly.material_index=MI[i]; poly.use_smooth=SM[i]
-# Planar UVs in real metres, separate per face, preserving material grain scale.
+# Planar UVs in real meters, separate per face, preserving material grain scale.
 uv=mesh.uv_layers.new(name='UVMap')
 for f in mesh.polygons:
     n=f.normal; ax=max(range(3),key=lambda k:abs(n[k])); ab=[k for k in range(3) if k!=ax]
@@ -329,7 +329,7 @@ bpy.ops.wm.save_as_mainfile(filepath=str(OUT/(PART+'.blend')),relative_remap=Fal
 for o in list(bpy.data.objects):
     if o not in (obj,root): bpy.data.objects.remove(o,do_unlink=True)
 for i,m in enumerate(mats):
-    # Prevent exporter collapsing materials by shared textures/constant colours.
+    # Prevent exporter collapsing materials by shared textures/constant colors.
     for node in list(m.node_tree.nodes):
         if node.type=='TEX_IMAGE': m.node_tree.nodes.remove(node)
     m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=((i+1)/10,.2,.3,1)

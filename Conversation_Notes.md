@@ -45,7 +45,7 @@ each game works it out the same way. Moderate job: the script plus a simple pipe
    bins use; that's why ours looked drab). New concrete pad texture (weathered, grime at the wall foot).
    Tested in game: draws fine.
 4. **New wall texture (1.3.0.0):** drawn from scratch in the style of the base-game Neuero NL1622 wall (soft light
-   grey, fine corrugation, ~1 m rings, bolt rows, staggered laps). Our own texture, not a copy, on all three silos.
+   gray, fine corrugation, ~1 m rings, bolt rows, staggered laps). Our own texture, not a copy, on all three silos.
    Rule: pointing to a game texture by its `$data` path is fine; copying GIANTS files into a mod is not.
 5. **Half ribs (1.3.0.0):** every other rib stops at half the silo's height (9000 16 m, 8000 12.8 m, 6000 9.6 m).
 6. Shop images and icon re-rendered each time. All models pass the format check with 0 problems.
@@ -64,7 +64,7 @@ truck, these bolt on and can go in any mod):
 - **roofExhaustFan**
 - **Kits** for PRX9000 / 8000 / 6000: where each part goes on that silo and at what size.
 
-Plain colours only so far, no textures or fine detail. Kept separate instead of one piece so they fit other silo sizes.
+Plain colors only so far, no textures or fine detail. Kept separate instead of one piece so they fit other silo sizes.
 
 ### Rules set this session
 - Always ask before taking the screen (GIANTS Editor, screenshots, clicks).

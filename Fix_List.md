@@ -8,7 +8,7 @@ Every fix applies to EVERY silo that has the problem (PRX9000, PRX8000, PRX6000)
 3. Hopper/leg doesn't touch the silo (about 5.25 m gap). Planned: move the leg in so the hopper end meets the wall, and shorten the conveyor to match.
 4. Floating hoop above the aeration blower: REMOVED in source (not rebuilt yet).
 5. Wall support ribs (base to top) are plain blocks with no detail. Should look like the reference photos: a formed
-   channel profile with raised outer flanges and a recessed centre groove, a row of bolt heads running down it at
+   channel profile with raised outer flanges and a recessed center groove, a row of bolt heads running down it at
    regular spacing, and edges that catch the light. Reference photos: images 4, 5 and 6 from 2026-10-29.
 6. Roof corrugation is a mishmash: lines run at different angles panel to panel, don't line up across the ring
    seams, and blue stripes/patches show at the seams. Sort it so the ribs run cleanly from the eave to the crown.

@@ -54,9 +54,9 @@ def remove_opaque_alpha(data):
         color0, color1, indices = struct.unpack_from("<HHI", data, offset + 8)
         if color0 < color1:
             color0, color1 = color1, color0
-            indices ^= 0x55555555  # swap selectors 0/1 and 2/3 to retain four-colour interpolation
+            indices ^= 0x55555555  # swap selectors 0/1 and 2/3 to retain four-color interpolation
         elif color0 == color1:
-            indices = 0  # all BC3 colours were equal; avoid BC1's transparent selector
+            indices = 0  # all BC3 colors were equal; avoid BC1's transparent selector
         output.extend(struct.pack("<HHI", color0, color1, indices))
     result = bytes(output)
     converted = list(mip_images(result))

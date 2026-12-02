@@ -50,7 +50,7 @@
 - New shop icon with the updated silos.
 
 ## 1.6.0.0
-- Fixes from the first in-game test on all three silos: new flat galvanised roof with moulded ribs (no more blue patches), solid elevator hopper, bolts and lifting rings no longer float, elevator set closer to the silo wall.
+- Fixes from the first in-game test on all three silos: new flat galvanized roof with molded ribs (no more blue patches), solid elevator hopper, bolts and lifting rings no longer float, elevator set closer to the silo wall.
 
 ## 1.5.1.0
 - New shop icon showing all three silos together.
@@ -74,4 +74,4 @@
 - Two more sizes: PRX8000 (8 million L, $360,000) and PRX6000 (6 million L, $270,000), beside the PRX9000 (10 million L, $450,000).
 
 ## 1.0.0.0
-- First release: PRX9000 silo extension, 18 m wide, 32 m tall, 10 million litres.
+- First release: PRX9000 silo extension, 18 m wide, 32 m tall, 10 million liters.

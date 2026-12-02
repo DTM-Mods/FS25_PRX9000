@@ -27,4 +27,5 @@ jobs:
     with:
       test-tag: ${{ inputs.test-tag || '' }}
       # Settings for this mod (see DTM-Mods/.github ci/README.md):
-      test-command: python tools/verify_concrete_normal.py
+      test-command: python tests/run_all.py  # offline tests: data, the fill type script (lupa) and the texture tools
+      spec-check: strict                     # docs/specs: every requirement needs a test or [manual]
