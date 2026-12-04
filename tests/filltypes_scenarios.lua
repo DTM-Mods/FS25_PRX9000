@@ -203,3 +203,15 @@ load(second)
 check(#GAME_CALLS == 2 and GAME_CALLS[2].self == second, "FILL-001 every load runs the game's function on its manager")
 check(#first.added == 31 and #second.added == 31 and #XML_LOADS == 2 and XML_DELETED == 2,
       "FILL-001 every load adds the mod's fill types to the manager it ran on")
+
+------------------------------------------------------------------------------------------------ the game's result
+for _, want in ipairs({true, false, "gameResult"}) do
+    reset()
+    GAME_RESULT = want
+    local mgr = newManager(BASE)
+    local got = FillTypeManager.loadMapData(mgr, "mapXml", "missionInfo", "mapDir/")
+    check(got == want, "FILL-001 the hook returns the game's own result unchanged (" .. tostring(want) .. ", got "
+          .. tostring(got) .. ")")
+    check(#mgr.added == 31, "FILL-001 the mod's fill types are added whatever the game returned (" .. tostring(want) .. ")")
+end
+GAME_RESULT = true

@@ -3,7 +3,7 @@
      doesn't already have it, so their versions always win. PRXSILO = everything a Fed silo takes. -->
 <map>
     <fillTypes>
-        <fillType name="LENTILS" title="Lentils" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="LENTILS" title="$l10n_prx_fillType_lentils" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.70" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.800">
                 <factors>
@@ -17,7 +17,7 @@
                       displacement="$data/fillPlanes/soybean_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/soybeanDistance_diffuse.png" />
         </fillType>
-        <fillType name="TOBACCO" title="Tobacco" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="TOBACCO" title="$l10n_prx_fillType_tobacco" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.07" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.900">
                 <factors>
@@ -33,7 +33,7 @@
                       displacement         ="$data/fillPlanes/hay_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/hayDistance_diffuse.png" />
         </fillType>
-        <fillType name="FIELDGRASS" title="Field Grass" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="FIELDGRASS" title="$l10n_prx_fillType_fieldgrass" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.30" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.050">
                 <factors>
@@ -49,7 +49,7 @@
                       displacement         ="$data/fillPlanes/grass_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/grassDistance_diffuse.png" />
         </fillType>
-        <fillType name="BUCKWHEAT" title="Buckwheat" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="BUCKWHEAT" title="$l10n_prx_fillType_buckwheat" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.85" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.550">
                 <factors>
@@ -64,7 +64,7 @@
                       displacement   ="$data/fillPlanes/sorghum_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance       ="$data/fillPlanes/distance/sorghumDistance_diffuse.png" />
         </fillType>
-        <fillType name="MUSTARD" title="Mustard" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="MUSTARD" title="$l10n_prx_fillType_mustard" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.60" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.700">
                 <factors>
@@ -79,7 +79,7 @@
                       displacement   ="$data/fillPlanes/canola_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance       ="$data/fillPlanes/distance/canolaDistance_diffuse.png" />
         </fillType>
-        <fillType name="POPPY" title="Poppy" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="POPPY" title="$l10n_prx_fillType_poppy" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.60" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="1.100">
                 <factors>
@@ -94,7 +94,7 @@
                       displacement   ="$data/fillPlanes/canola_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance       ="$data/fillPlanes/distance/canolaDistance_diffuse.png" />
         </fillType>
-        <fillType name="LAVENDER" title="Lavender" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="LAVENDER" title="$l10n_prx_fillType_lavender" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.07" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.600">
                 <factors>
@@ -110,7 +110,7 @@
                       displacement         ="$data/fillPlanes/hay_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/hayDistance_diffuse.png" />
         </fillType>
-        <fillType name="DRYCLOVER_WINDROW" title="Clover Hay" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="DRYCLOVER_WINDROW" title="$l10n_prx_fillType_dryclover_windrow" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.07" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.070">
                 <factors>
@@ -126,7 +126,7 @@
                       displacement         ="$data/fillPlanes/hay_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/hayDistance_diffuse.png" />
         </fillType>
-        <fillType name="CLOVER_WINDROW" title="Clover" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="CLOVER_WINDROW" title="$l10n_prx_fillType_clover_windrow" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.30" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.050">
                 <factors>
@@ -142,7 +142,7 @@
                       displacement         ="$data/fillPlanes/grass_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/grassDistance_diffuse.png" />
         </fillType>
-        <fillType name="DRYCLOVER" title="Dry Clover" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="DRYCLOVER" title="$l10n_prx_fillType_dryclover" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.07" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.070">
                 <factors>
@@ -158,7 +158,7 @@
                       displacement         ="$data/fillPlanes/hay_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/hayDistance_diffuse.png" />
         </fillType>
-        <fillType name="DRYALFALFA_WINDROW" title="Alfalfa Hay" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="DRYALFALFA_WINDROW" title="$l10n_prx_fillType_dryalfalfa_windrow" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.07" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.080">
                 <factors>
@@ -174,7 +174,7 @@
                       displacement         ="$data/fillPlanes/hay_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/hayDistance_diffuse.png" />
         </fillType>
-        <fillType name="DRYALFALFA" title="Dry Alfalfa" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="DRYALFALFA" title="$l10n_prx_fillType_dryalfalfa" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.07" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.080">
                 <factors>
@@ -190,7 +190,7 @@
                       displacement         ="$data/fillPlanes/hay_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/hayDistance_diffuse.png" />
         </fillType>
-        <fillType name="ALFALFA_WINDROW" title="Alfalfa" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="ALFALFA_WINDROW" title="$l10n_prx_fillType_alfalfa_windrow" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.30" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.060">
                 <factors>
@@ -206,7 +206,7 @@
                       displacement         ="$data/fillPlanes/grass_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/grassDistance_diffuse.png" />
         </fillType>
-        <fillType name="ALFALFA" title="Alfalfa Grass" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="ALFALFA" title="$l10n_prx_fillType_alfalfa" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.30" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.060">
                 <factors>
@@ -222,7 +222,7 @@
                       displacement         ="$data/fillPlanes/grass_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/grassDistance_diffuse.png" />
         </fillType>
-        <fillType name="FLAX_WINDROW" title="Flax Straw" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="FLAX_WINDROW" title="$l10n_prx_fillType_flax_windrow" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.06" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.050">
                 <factors>
@@ -238,7 +238,7 @@
                       displacement         ="$data/fillPlanes/straw_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/strawDistance_diffuse.png" />
         </fillType>
-        <fillType name="SOYBEANSTRAW" title="Soybean Straw" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="SOYBEANSTRAW" title="$l10n_prx_fillType_soybeanstraw" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.06" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.040">
                 <factors>
@@ -254,7 +254,7 @@
                       displacement         ="$data/fillPlanes/straw_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/strawDistance_diffuse.png" />
         </fillType>
-        <fillType name="HEMP_WINDROW" title="Hemp Straw" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="HEMP_WINDROW" title="$l10n_prx_fillType_hemp_windrow" showOnPriceTable="false" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.06" maxPhysicalSurfaceAngle="50" />
             <economy pricePerLiter="0.060">
                 <factors>
@@ -270,7 +270,7 @@
                       displacement         ="$data/fillPlanes/straw_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/strawDistance_diffuse.png" />
         </fillType>
-        <fillType name="HEMP" title="Hemp" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="HEMP" title="$l10n_prx_fillType_hemp" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.60" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.750">
                 <factors>
@@ -285,7 +285,7 @@
                       displacement   ="$data/fillPlanes/canola_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance       ="$data/fillPlanes/distance/canolaDistance_diffuse.png" />
         </fillType>
-        <fillType name="SHELL" title="Shells" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="SHELL" title="$l10n_prx_fillType_shell" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics  massPerLiter ="1.6" maxPhysicalSurfaceAngle="35" />
             <economy  pricePerLiter="0.030" />
             <effects>
@@ -299,7 +299,7 @@
                       displacement ="$data/fillPlanes/stone_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance     ="$data/fillPlanes/distance/stoneDistance_diffuse.png" />
         </fillType>
-        <fillType name="COMPOST" title="Compost" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="COMPOST" title="$l10n_prx_fillType_compost" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.7" maxPhysicalSurfaceAngle="30" />
             <economy pricePerLiter="0.040">
                 <factors>
@@ -315,7 +315,7 @@
                       displacement         ="$data/fillPlanes/manure_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/manureDistance_diffuse.png" />
         </fillType>
-        <fillType name="SAND" title="Sand" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="SAND" title="$l10n_prx_fillType_sand" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics  massPerLiter ="1.2" maxPhysicalSurfaceAngle="15" />
             <economy  pricePerLiter="0.030" />
             <image    hud          ="$dataS/menu/hud/fillTypes/hud_fill_lime.png" />
@@ -326,7 +326,7 @@
                       displacement ="$data/fillPlanes/lime_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance     ="$data/fillPlanes/distance/limeDistance_diffuse.png" />
         </fillType>
-        <fillType name="GRAVEL" title="Gravel" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="GRAVEL" title="$l10n_prx_fillType_gravel" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics  massPerLiter ="1.6" maxPhysicalSurfaceAngle="35" />
             <economy  pricePerLiter="0.040" />
             <effects>
@@ -340,7 +340,7 @@
                       displacement ="$data/fillPlanes/stone_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance     ="$data/fillPlanes/distance/stoneDistance_diffuse.png" />
         </fillType>
-        <fillType name="DIRT" title="Dirt" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="DIRT" title="$l10n_prx_fillType_dirt" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.7" maxPhysicalSurfaceAngle="30" />
             <economy pricePerLiter="0.020">
                 <factors>
@@ -356,7 +356,7 @@
                       displacement         ="$data/fillPlanes/manure_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance             ="$data/fillPlanes/distance/manureDistance_diffuse.png" />
         </fillType>
-        <fillType name="BEANS" title="Beans" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="BEANS" title="$l10n_prx_fillType_beans" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.70" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.700">
                 <factors>
@@ -370,7 +370,7 @@
                       displacement="$data/fillPlanes/soybean_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/soybeanDistance_diffuse.png" />
         </fillType>
-        <fillType name="PEAS" title="Field Peas" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="PEAS" title="$l10n_prx_fillType_peas" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.70" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.600">
                 <factors>
@@ -384,7 +384,7 @@
                       displacement="$data/fillPlanes/soybean_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/soybeanDistance_diffuse.png" />
         </fillType>
-        <fillType name="LINSEED" title="Linseed" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="LINSEED" title="$l10n_prx_fillType_linseed" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.60" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.800">
                 <factors>
@@ -399,7 +399,7 @@
                       displacement   ="$data/fillPlanes/canola_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance       ="$data/fillPlanes/distance/canolaDistance_diffuse.png" />
         </fillType>
-        <fillType name="SPELT" title="Spelt" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="SPELT" title="$l10n_prx_fillType_spelt" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.78" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.400">
                 <factors> <!-- march --> <!-- april --> <!-- mai --> <!-- june --> <!-- july --> <!-- august --> <!-- september --> <!-- october --> <!-- november --> <!-- december --> <!-- january --> <!-- feruary -->
@@ -413,7 +413,7 @@
                       displacement="$data/fillPlanes/wheat_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/wheatDistance_diffuse.png" />
         </fillType>
-        <fillType name="RYE" title="Rye" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="RYE" title="$l10n_prx_fillType_rye" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.68" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.310">
                 <factors>
@@ -427,7 +427,7 @@
                       displacement="$data/fillPlanes/barley_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/barleyDistance_diffuse.png" />
         </fillType>
-        <fillType name="TRITICALE" title="Triticale" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="TRITICALE" title="$l10n_prx_fillType_triticale" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.78" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.320">
                 <factors> <!-- march --> <!-- april --> <!-- mai --> <!-- june --> <!-- july --> <!-- august --> <!-- september --> <!-- october --> <!-- november --> <!-- december --> <!-- january --> <!-- feruary -->
@@ -441,7 +441,7 @@
                       displacement="$data/fillPlanes/wheat_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/wheatDistance_diffuse.png" />
         </fillType>
-        <fillType name="SUMMERWHEAT" title="Summer Wheat" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="SUMMERWHEAT" title="$l10n_prx_fillType_summerwheat" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.78" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.340">
                 <factors> <!-- march --> <!-- april --> <!-- mai --> <!-- june --> <!-- july --> <!-- august --> <!-- september --> <!-- october --> <!-- november --> <!-- december --> <!-- january --> <!-- feruary -->
@@ -455,7 +455,7 @@
                       displacement="$data/fillPlanes/wheat_displacement.png" displacementMaxHeight="0.2" firmness="0.3" viscosity="0.5"
                       distance    ="$data/fillPlanes/distance/wheatDistance_diffuse.png" />
         </fillType>
-        <fillType name="SUMMERBARLEY" title="Summer Barley" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+        <fillType name="SUMMERBARLEY" title="$l10n_prx_fillType_summerbarley" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
             <physics massPerLiter="0.68" maxPhysicalSurfaceAngle="15" />
             <economy pricePerLiter="0.310">
                 <factors>

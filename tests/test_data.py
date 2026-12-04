@@ -124,8 +124,12 @@ def test_moddesc():
     sources = [e.get("filename") for e in MD.iter("sourceFile")]
     check(sources == ["scripts/PRXFillTypes.lua"], "MOD-060 modDesc loads only scripts/PRXFillTypes.lua (%s)" % sources)
     for tag in ("fillTypes", "fillTypeCategories", "specializations", "placeableSpecializations", "placeableTypes",
-                "vehicleTypes", "l10n", "inputBinding", "actions"):
+                "vehicleTypes", "inputBinding", "actions"):
         check(MD.find(tag) is None, "MOD-060 modDesc has no <%s>" % tag)
+    names = [t.get("name") for t in MD.findall("l10n/text")]
+    check(len(names) == 31 and all(n.startswith("prx_fillType_") for n in names) and len(MD.findall("l10n")) == 1,
+          "MOD-060 modDesc's only texts are the 31 fill type titles (%d)" % len(names))
+    check(MD.find("l10n").get("filenamePrefix") is None, "MOD-060 the texts are in modDesc itself, not in l10n files")
     check("prx_fillTypes" not in read("modDesc.xml"), "MOD-060 modDesc doesn't name prx_fillTypes.xml")
     check(not os.path.isdir(path("translations")) and not os.path.isdir(path("l10n")), "MOD-060 no l10n folder")
 
@@ -461,12 +465,17 @@ def test_collisions_and_materials():
 
 
 # ------------------------------------------------------------------------------------------------------ FILL
+GERMAN = {}
+
+
 def spec_table():
     rows = []
     for line in read("docs/specs/filltypes.md").splitlines():
-        m = re.match(r"^\| `([A-Z_]+)` \| (.+?) \| (.+?) \| (.+?) \| (.+?) \| (yes|no) \| (.+?) \|$", line)
+        m = re.match(r"^\| `([A-Z_]+)` \| (.+?) \| (.+?) \| (.+?) \| (.+?) \| (.+?) \| (yes|no) \| (.+?) \|$", line)
         if m:
-            rows.append(m.groups())
+            g = m.groups()
+            GERMAN[g[0]] = g[2]
+            rows.append(g[:2] + g[3:])
     return rows
 
 
@@ -492,6 +501,19 @@ PALLETS = {"fillablePallet": "$data/objects/pallets/fillablePallet/fillablePalle
            "bigBagPallet_lime": "$data/objects/bigBagPallet/lime/bigBagPallet_lime.xml"}
 
 
+def l10n_texts():
+    """{text name: (English, German)} from modDesc.xml's l10n block."""
+    return {t.get("name"): (t.findtext("en"), t.findtext("de")) for t in MD.findall("l10n/text")}
+
+
+def title_of(f, lang_index):
+    """The title a fill type shows in a language: its $l10n_ text from modDesc, or the raw attribute."""
+    title = f.get("title") or ""
+    if title.startswith("$l10n_"):
+        return l10n_texts().get(title[len("$l10n_"):], (None, None))[lang_index]
+    return title
+
+
 def test_filltypes():
     types = FT.findall("fillTypes/fillType")
     rows = spec_table()
@@ -505,11 +527,22 @@ def test_filltypes():
         if pal is not None:
             pname = [k for k, v in PALLETS.items() if v == pal.get("filename")]
             pname = pname[0] if pname else pal.get("filename")
-        got.append((f.get("name"), f.get("title"), f.find("economy").get("pricePerLiter"), ph.get("massPerLiter"),
+        got.append((f.get("name"), title_of(f, 0), f.find("economy").get("pricePerLiter"), ph.get("massPerLiter"),
                     ph.get("maxPhysicalSurfaceAngle"), "yes" if f.get("isBaleType") == "true" else "no", pname))
     for want, have in zip(rows, got):
         check(want == have, "FILL-020 %s is as in the table: %s (file: %s)" % (want[0], want, have))
     check([r[0] for r in rows] == [g[0] for g in got], "FILL-020 the fill types are in the table's order")
+    texts = l10n_texts()
+    for f in types:
+        name = f.get("name")
+        want_key = "prx_fillType_" + name.lower()
+        check(f.get("title") == "$l10n_" + want_key and want_key in texts,
+              "FILL-024 %s's title is the mod's text $l10n_%s (%s)" % (name, want_key, f.get("title")))
+        en_de = texts.get(want_key, (None, None))
+        check(en_de[1] == GERMAN.get(name) and en_de[1] and en_de[1] != "",
+              "FILL-024 %s is '%s' in German (%s)" % (name, GERMAN.get(name), en_de[1]))
+        check(en_de[0] and en_de[0] == title_of(f, 0), "FILL-024 %s has an English text" % name)
+    check(len(GERMAN) == 31, "FILL-024 the table gives a German title for each of the 31 (%d)" % len(GERMAN))
     for f in types:
         name = f.get("name")
         check(f.get("isBulkType") == "true" and f.get("showOnPriceTable") == "false"

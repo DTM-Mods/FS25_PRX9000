@@ -12,8 +12,9 @@ the fill types they store.
 - **MOD-040** The mod icon is `icon_prx9000.dds`: 512x512, DXT1, without mipmaps.
 - **MOD-050** The mod adds exactly three store items, in this order: `prx9000.xml`, `prx8000.xml`, `prx6000.xml`.
 - **MOD-060** modDesc loads one script, `scripts/PRXFillTypes.lua`, as an extra source file. It lists no fill types,
-  fill type categories, specializations, placeable types, l10n texts, input bindings or actions of its own: the
-  game never reads `prx_fillTypes.xml` by itself, only the script does (FILL-002).
+  fill type categories, specializations, placeable types, input bindings or actions of its own: the game never
+  reads `prx_fillTypes.xml` by itself, only the script does (FILL-002). Its only texts are the 31 fill type titles
+  (FILL-024), in modDesc.xml itself, with no l10n folder.
 
 ## Description
 - **MOD-100** The English and the German description start with GIANTS' placeable template for each silo, PRX9000,

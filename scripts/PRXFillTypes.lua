@@ -40,6 +40,9 @@ local function loadPRXFillTypes(manager)
     Logging.info("PRX: added %d fill types that weren't already in the game", numAdded)
 end
 
-FillTypeManager.loadMapData = Utils.appendedFunction(FillTypeManager.loadMapData, function(self, xmlFile, missionInfo, baseDirectory)
+-- overwrittenFunction, not appendedFunction: appendedFunction drops the game's return value
+FillTypeManager.loadMapData = Utils.overwrittenFunction(FillTypeManager.loadMapData, function(self, superFunc, xmlFile, missionInfo, baseDirectory, ...)
+    local result = superFunc(self, xmlFile, missionInfo, baseDirectory, ...)
     loadPRXFillTypes(self)
+    return result
 end)

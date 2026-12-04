@@ -53,13 +53,20 @@ function Utils.appendedFunction(oldFunc, newFunc)
     end
     return newFunc
 end
+-- GIANTS' Utils.overwrittenFunction: the new function gets the old one as superFunc and returns what it returns
+function Utils.overwrittenFunction(oldFunc, newFunc)
+    return function(self, ...)
+        return newFunc(self, oldFunc, ...)
+    end
+end
 
 GAME_CALLS = {}
+GAME_RESULT = true
 FillTypeManager = {xmlSchema = SCHEMA}
 function FillTypeManager.loadMapData(self, xmlFile, missionInfo, baseDirectory)
     table.insert(GAME_CALLS, {self = self, xmlFile = xmlFile, missionInfo = missionInfo, baseDirectory = baseDirectory,
                               numTypes = #self.list, numCategories = #self.catCalls})
-    return true
+    return GAME_RESULT
 end
 ORIGINAL_LOAD_MAP_DATA = FillTypeManager.loadMapData
 

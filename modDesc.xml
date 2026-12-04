@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="116">
     <author>DTM Mods, PropaineX</author>
-    <version>1.7.3.4</version>
+    <version>1.7.3.5</version>
     <title>
         <en>Pro X (PRX) Silo Extensions Pro Edition</en>
         <de>Pro X (PRX) Silo-Erweiterungen Pro Edition</de>
@@ -30,9 +30,9 @@ PRX6000: 6,000,000 L, 19.2 m walls
 
 Place one near one of your silos to add its storage.
 
-Changelog 1.7.3.4:
-- Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).
-- Shop images without mipmaps, as ModHub wants.]]></en>
+Changelog 1.7.3.5:
+- The names of the mod's fill types are now translated (English and German).
+- Fixed: the fill type loading no longer drops the game's own result.]]></en>
         <de><![CDATA[Pro X 9000 (PRX9000)
 Kategorie: Siloerweiterungen
 Preis: 450.000 €
@@ -56,9 +56,9 @@ PRX6000: 6.000.000 L, 19,2 m Wandhöhe
 
 In der Nähe eines deiner Silos platzieren, um dessen Lager zu erweitern.
 
-Changelog 1.7.3.4:
-- Beschreibung im ModHub-Aufbau von GIANTS (Kategorie, Preis, Unterhalt bzw. Tasten oben).
-- Shopbilder ohne Mipmaps, wie ModHub es verlangt.]]></de>
+Changelog 1.7.3.5:
+- Die Namen der Fülltypen der Mod sind jetzt übersetzt (Englisch und Deutsch).
+- Behoben: Das Laden der Fülltypen verwirft nicht mehr das Ergebnis des Spiels.]]></de>
     </description>
     <extraSourceFiles>
         <sourceFile filename="scripts/PRXFillTypes.lua"/>
@@ -70,4 +70,38 @@ Changelog 1.7.3.4:
         <storeItem xmlFilename="prx8000.xml"/>
         <storeItem xmlFilename="prx6000.xml"/>
     </storeItems>
+    <l10n>
+        <!-- the titles of the mod's fill types -->
+        <text name="prx_fillType_lentils"><en>Lentils</en><de>Linsen</de></text>
+        <text name="prx_fillType_tobacco"><en>Tobacco</en><de>Tabak</de></text>
+        <text name="prx_fillType_fieldgrass"><en>Field Grass</en><de>Feldgras</de></text>
+        <text name="prx_fillType_buckwheat"><en>Buckwheat</en><de>Buchweizen</de></text>
+        <text name="prx_fillType_mustard"><en>Mustard</en><de>Senf</de></text>
+        <text name="prx_fillType_poppy"><en>Poppy</en><de>Mohn</de></text>
+        <text name="prx_fillType_lavender"><en>Lavender</en><de>Lavendel</de></text>
+        <text name="prx_fillType_dryclover_windrow"><en>Clover Hay</en><de>Kleeheu</de></text>
+        <text name="prx_fillType_clover_windrow"><en>Clover</en><de>Klee</de></text>
+        <text name="prx_fillType_dryclover"><en>Dry Clover</en><de>Trockener Klee</de></text>
+        <text name="prx_fillType_dryalfalfa_windrow"><en>Alfalfa Hay</en><de>Luzerneheu</de></text>
+        <text name="prx_fillType_dryalfalfa"><en>Dry Alfalfa</en><de>Trockene Luzerne</de></text>
+        <text name="prx_fillType_alfalfa_windrow"><en>Alfalfa</en><de>Luzerne</de></text>
+        <text name="prx_fillType_alfalfa"><en>Alfalfa Grass</en><de>Luzernegras</de></text>
+        <text name="prx_fillType_flax_windrow"><en>Flax Straw</en><de>Flachsstroh</de></text>
+        <text name="prx_fillType_soybeanstraw"><en>Soybean Straw</en><de>Sojastroh</de></text>
+        <text name="prx_fillType_hemp_windrow"><en>Hemp Straw</en><de>Hanfstroh</de></text>
+        <text name="prx_fillType_hemp"><en>Hemp</en><de>Hanf</de></text>
+        <text name="prx_fillType_shell"><en>Shells</en><de>Muscheln</de></text>
+        <text name="prx_fillType_compost"><en>Compost</en><de>Kompost</de></text>
+        <text name="prx_fillType_sand"><en>Sand</en><de>Sand</de></text>
+        <text name="prx_fillType_gravel"><en>Gravel</en><de>Kies</de></text>
+        <text name="prx_fillType_dirt"><en>Dirt</en><de>Erde</de></text>
+        <text name="prx_fillType_beans"><en>Beans</en><de>Bohnen</de></text>
+        <text name="prx_fillType_peas"><en>Field Peas</en><de>Felderbsen</de></text>
+        <text name="prx_fillType_linseed"><en>Linseed</en><de>Leinsamen</de></text>
+        <text name="prx_fillType_spelt"><en>Spelt</en><de>Dinkel</de></text>
+        <text name="prx_fillType_rye"><en>Rye</en><de>Roggen</de></text>
+        <text name="prx_fillType_triticale"><en>Triticale</en><de>Triticale</de></text>
+        <text name="prx_fillType_summerwheat"><en>Summer Wheat</en><de>Sommerweizen</de></text>
+        <text name="prx_fillType_summerbarley"><en>Summer Barley</en><de>Sommergerste</de></text>
+    </l10n>
 </modDesc>

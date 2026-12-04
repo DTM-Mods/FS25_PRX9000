@@ -4,6 +4,11 @@
 
 # Patch notes
 
+## 1.7.3.5
+
+- Fixed: the 31 fill types the mod adds (lentils, tobacco, clover hay, ...) showed their English names in every language; they are now texts of the mod, in English and German.
+- Fixed: the mod's hook on the game's fill type loading (FillTypeManager.loadMapData) now passes the game's own result on instead of dropping it.
+
 ## 1.7.3.4
 
 - Description in GIANTS' ModHub layout (category, price, upkeep or hotkeys at the top).
