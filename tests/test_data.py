@@ -224,6 +224,62 @@ def test_modhub_page():
         check(modhub_block(page, "Title " + lang) == title and "| Title %s | %s |" % (lang, title) in page,
               "MOD-180 the ModHub page gives modDesc's %s title" % lang)
     check("| Author | %s |" % MD.findtext("author") in page, "MOD-180 the ModHub page names modDesc's author")
+    version = MD.findtext("version").strip()
+    field = " ".join("`%s`" % n for n in version.split("."))
+    check("| Version | %s |" % field in page, "MOD-190 the ModHub page's Version field is modDesc's %s" % version)
+
+
+def version_sections(text, level):
+    """[(version, body)] of the version headings ('## 1.7.3.5 ...' at the given level) in file order."""
+    text = text.replace("\r\n", "\n")
+    marks = list(re.finditer(r"^%s (\d+(?:\.\d+){3})\b.*$" % ("#" * level), text, re.M))
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        body = text[m.end():end].split("\n## ")[0].split("\n[Full patch history]")[0]
+        out.append((m.group(1), body.strip()))
+    return out
+
+
+def vkey(v):
+    return tuple(int(n) for n in v.split("."))
+
+
+def test_patch_notes():
+    version = MD.findtext("version").strip()
+    notes = read("PATCH_NOTES.md")
+    sections = version_sections(notes, 2)
+    check(len(sections) > 20 and sections[0][0] == version,
+          "MOD-230 PATCH_NOTES.md starts with modDesc's version %s (%s)" % (version, sections[:1]))
+    order = [vkey(v) for v, _ in sections]
+    check(order == sorted(order, reverse=True) and len(set(order)) == len(order),
+          "MOD-230 PATCH_NOTES.md lists its versions newest first, each once")
+
+    readme = read("README.md")
+    part = readme.replace("\r\n", "\n").split("\n## Patch notes\n")
+    check(len(part) == 2, "MOD-175 the README has a Patch notes section")
+    entries = version_sections("## Patch notes\n" + part[-1], 3)
+    check(bool(entries) and entries[0][0] == version,
+          "MOD-175 the README's first patch notes entry is modDesc's version %s (%s)" % (version, entries[:1]))
+    own = dict(sections)
+    check(bool(entries) and entries[0][1] == own.get(version),
+          "MOD-175 the README's entry has the points of %s in PATCH_NOTES.md" % version)
+    check("[Full patch history](PATCH_NOTES.md)" in part[-1], "MOD-175 the README links to PATCH_NOTES.md")
+
+    defined = len(FT.findall("fillTypes/fillType"))
+    for name, text in (("PATCH_NOTES.md", notes), ("README.md", readme)):
+        counts = [int(n) for n in re.findall(r"\b(\d+) fill types\b", text)]
+        check(defined == 31 and all(n == defined for n in counts),
+              "MOD-240 %s counts the mod's fill types as %d (%s)" % (name, defined, counts))
+    check(re.search(r"\b31 fill types of their own and store 71 crops and products\b", own.get("1.7.0.0", "")),
+          "MOD-240 the 1.7.0.0 notes count 31 own fill types and 71 crops and products")
+
+    doc = read("docs/concrete-pad-parallax.md")
+    check("checked in the running game on 2026-11-14" in doc.replace("\n", " ")
+          and "untested" not in doc.lower(),
+          "MOD-250 the concrete notes say 1.7.2.0 was checked in the running game on 2026-11-14")
+    check("Checked in the running game on 2026-11-14" in own.get("1.7.2.0", ""),
+          "MOD-250 the 1.7.2.0 patch notes say it was checked in the running game on 2026-11-14")
 
 
 def test_zip():

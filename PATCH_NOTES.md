@@ -43,7 +43,7 @@
 - Fixed: the edge of the pad showed a smeared beige band. It is now textured as concrete at true scale, matching the top.
 
 ## 1.7.0.0
-- The silos now bring their own fill types (71 in total), so they add capacity for every crop and product without needing the Fed Mods pack. Types that already exist in the game or another mod are left untouched.
+- The silos now bring 31 fill types of their own and store 71 crops and products in total, without needing the Fed Mods pack. Types that already exist in the game or another mod are left untouched.
 
 ## 1.6.1.0
 - Fixed: placed next to a Fed silo, the extension only added capacity for 10 grains.

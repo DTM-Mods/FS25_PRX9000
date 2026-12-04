@@ -60,11 +60,10 @@ Download `FS25_PRX9000.zip` from the [latest release](https://github.com/DTM-Mod
 
 ## Patch notes
 
-### 1.7.3.0 - 2026-11-11 - Onions, bananas and coffee
+### 1.7.3.5
 
-- PRX9000, PRX8000 and PRX6000 now also store onions (clean and dirty), bananas and coffee cherries. The silo crop list matches the Fed Mods silos again (75 crops).
-- Bananas and coffee cherries come with the Beans & Alpacas DLC; on maps without them they're simply skipped.
-- Checked in the running game (2026-11-14).
+- Fixed: the 31 fill types the mod adds (lentils, tobacco, clover hay, ...) showed their English names in every language; they are now texts of the mod, in English and German.
+- Fixed: the mod's hook on the game's fill type loading (FillTypeManager.loadMapData) now passes the game's own result on instead of dropping it.
 
 [Full patch history](PATCH_NOTES.md).
 

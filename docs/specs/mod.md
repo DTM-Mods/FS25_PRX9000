@@ -39,11 +39,25 @@ the fill types they store.
   (STORE-070).
 - **MOD-170** The README's tagline gives the largest capacity, "up to 10,000,000 L", the PRX9000's storage
   capacity (SILO-030).
+- **MOD-175** The README's "Patch notes" section shows the current version: its first entry's heading starts with
+  the version in modDesc.xml, its points are those of that version in `PATCH_NOTES.md`, and it links to
+  `PATCH_NOTES.md` for the full history.
 
 ## ModHub page
 - **MOD-180** The ModHub upload page `modhub/README.md` gives the English and German title of modDesc.xml and the
   English and German description of modDesc.xml without its changelog, word for word, and names the author of
   modDesc.xml.
+- **MOD-190** The ModHub page's Version field is the version in modDesc.xml, its four numbers each in a code span
+  (`` `1` `7` `3` `5` `` for 1.7.3.5).
+
+## Patch notes and developer notes
+- **MOD-230** `PATCH_NOTES.md` lists the versions newest first, and its first version heading is the version in
+  modDesc.xml.
+- **MOD-240** Wherever `PATCH_NOTES.md` or the README count the fill types the mod brings ("N fill types"), N is
+  31, the number `prx_fillTypes.xml` defines (FILL-020); the 71 (later 75) crops and products the silos take
+  (FILL-100) are counted as crops and products, not as the mod's fill types.
+- **MOD-250** `docs/concrete-pad-parallax.md` agrees with the patch notes of 1.7.2.0: the build was checked in the
+  running game on 2026-11-14; it doesn't call the build untested.
 
 ## The zip
 - **MOD-200** The build's zip is named `FS25_PRX9000.zip`: build.yml sets no `zip-name`, so the build uses the

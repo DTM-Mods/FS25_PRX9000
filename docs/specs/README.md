@@ -10,7 +10,7 @@ again.
 
 | File | Area | IDs |
 |------|------|-----|
-| [mod.md](mod.md) | The mod package: modDesc.xml (title, author, description), the README figures, the ModHub page and what the zip ships | `MOD-` |
+| [mod.md](mod.md) | The mod package: modDesc.xml (title, author, description), the README figures, the ModHub page, the patch notes and what the zip ships | `MOD-` |
 | [store.md](store.md) | The shop entries of PRX9000, PRX8000 and PRX6000: name, category, price, upkeep, images | `STORE-` |
 | [silo.md](silo.md) | The placeables and their models: storage, placement, leveling, model nodes, collisions, textures | `SILO-` |
 | [filltypes.md](filltypes.md) | The script `scripts/PRXFillTypes.lua` and `prx_fillTypes.xml`: the mod's own fill types and the `PRXSILO` category | `FILL-` |

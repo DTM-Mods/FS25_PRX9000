@@ -26,7 +26,7 @@ GIANTS Editor 10.0.14 loaded scratch copies with the same geometry, shader and c
 | Mean absolute pixel difference across 70,942 samples | 9.3208 | 0.3183 |
 
 The corrected texture stays attached to the physical pad in the matched engine renders. The integrated 1.7.2.0
-build remains **untested in the running game**. Reflection, screen-space-shadow and TAA comparisons were also
+build was then checked in the running game on 2026-11-14 (see the 1.7.2.0 patch notes). Reflection, screen-space-shadow and TAA comparisons were also
 performed during diagnosis; the user's original graphics settings were restored afterward.
 
 ![Actual engine comparison](images/concrete-parallax-before-after-v01.png)
